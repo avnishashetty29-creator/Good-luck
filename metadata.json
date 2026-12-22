@@ -1,0 +1,6 @@
+{
+  "name": "Iceland Refrigeration",
+  "description": "Independent refrigerator repair and maintenance in Delhi, India. Call 7042954877 for cooling problems, compressor repair, gas filling, and electrical fault assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

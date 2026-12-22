@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-blue: #0755C9;
+  --color-dark-navy: #092B59;
+  --color-secondary-blue: #2583E8;
+  --color-ice-blue: #EAF4FF;
+  --color-light-grey: #F5F8FC;
+  --color-surface-line: #D8E6F7;
+  --color-slate-body: #334E72;
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #092B59;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0755C9;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle blue architectural grid texture for ice-blue technical sections */
+.bg-frost-grid {
+  background-color: #F5F8FC;
+  background-image:
+    linear-gradient(to right, rgba(7, 85, 201, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 85, 201, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Hero gradient overlay tailored for hero_fridge_repair framing */
+.hero-navy-scrim {
+  background: linear-gradient(
+    90deg,
+    #092B59 0%,
+    #092B59 34%,
+    rgba(9, 43, 89, 0.88) 48%,
+    rgba(9, 43, 89, 0.42) 66%,
+    rgba(9, 43, 89, 0.08) 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-navy-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 43, 89, 0.94) 0%,
+      rgba(9, 43, 89, 0.86) 55%,
+      rgba(9, 43, 89, 0.62) 100%
+    );
+  }
+}
+
+/* Lightweight page entry transition respecting reduced motion */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none;
+  }
+}
